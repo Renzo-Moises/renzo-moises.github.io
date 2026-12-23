@@ -34,9 +34,8 @@ const PROJECTS = [
     ],
     tech: ['Python', 'PyTorch', 'U-Net', 'CVAT', 'Google Colab'],
     links: [
-      { type: 'case', url: 'laparoscopic.html' }
-      // TODO: add the report and code links, e.g.
-      // { type: 'report', url: 'https://...' },
+      { type: 'case', url: 'laparoscopic.html' },
+      { type: 'report', url: 'reports/laparoscopic-segmentation-study.pdf' }
       // { type: 'code', url: 'https://github.com/Renzo-Moises/...' }
     ]
   },
@@ -96,14 +95,13 @@ const PROJECTS = [
     ]
   },
   {
-    title: 'Deep learning classifiers',
+    title: 'Handwritten digit recognition (CNN)',
     category: 'ml',
     image: 'images/deep-learning.svg',
-    summary: 'Neural networks for two tasks: classifying IMDB movie reviews as positive or negative (89% validation accuracy) and recognising handwritten digits 0–9. Compared seven network designs and used dropout and L2 regularisation to control overfitting.',
+    summary: 'A convolutional neural network that reads handwritten digits 0–9 from the MNIST dataset. Built up from a small baseline, then used dropout and early stopping to control overfitting, reaching 99.39% accuracy on 10,000 unseen test images.',
     tech: ['Python', 'TensorFlow', 'Keras', 'Matplotlib'],
     links: [
-      { type: 'report', label: 'Movie reviews', url: 'reports/movie-review-sentiment.pdf' },
-      { type: 'report', label: 'Digits 0–9', url: 'https://drive.google.com/file/d/1X_ytMcEazEAC1PVEXHzg89057jTlG5j1/view?usp=sharing' }
+      { type: 'report', url: 'reports/digit-recognition-cnn.pdf' }
     ]
   },
   {
