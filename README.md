@@ -21,13 +21,14 @@ js/projects.js   list of projects (edit this to add or change one)
 js/main.js       intro, menu, typing effect, project cards, form
 laparoscopic.html  case-study page for the MSc project
 images/          profile photo + project thumbnails (SVG)
+reports/         project write-ups (PDF) linked from the project cards
 tools/make-thumbnails.py  regenerates the project thumbnails
 ```
 
 ## Before deploying
 
 - [ ] Add the laparoscopic project's report link, code link and an image (a frame with its predicted mask) in `js/projects.js`
-- [ ] Add `cv.pdf` to the root folder (the "Download CV" button links to it)
+- [ ] Add `Renzo-Cevallos-CV.pdf` to the root folder (the "Download CV" button links to it)
 - [ ] Create a free form on formspree.io and put its ID in place of `YOUR_FORM_ID` in `index.html`
 - [ ] Add the LinkedIn link (commented out in the hero section of `index.html`)
 - [ ] Redeploy the food app somewhere (Heroku's free tier closed in 2022) and add the live link

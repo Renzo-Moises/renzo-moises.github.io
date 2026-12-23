@@ -255,8 +255,8 @@ body = f'''
   {chart}
 {label(465, 284, "incidents by category")}
 '''
-svg('uk-violence.svg', 'Thumbnail for the Violence in the UK card: shaded tile map and bar chart (illustrative, not real data).',
-    'Violence in the UK, 2021', body, 'GeoPandas', '· pandas · Matplotlib', CORAL)
+svg('uk-violence.svg', 'Thumbnail for the violent crime card: shaded tile map and bar chart (illustrative, not real data).',
+    'Violent crime, England &amp; Wales', body, 'GeoPandas', '· pandas · Matplotlib', CORAL)
 
 # ---------------------------------------------------------------- Metal or rock (KNN)
 wave = 'M40 175 ' + ' '.join(f'L{40 + i*4} {175 + 34*math.sin(i*0.55)*math.sin(i*0.09):.1f}' for i in range(46))
@@ -269,7 +269,7 @@ body = f'''
   <!-- Sound recording -->
   <rect x="30" y="118" width="200" height="114" rx="10" fill="{CARD}" stroke="{LINE}"/>
   <path d="{wave}" fill="none" stroke="{AQUA}" stroke-width="2" transform="translate(0 0)"/>
-{label(130, 256, "sound recording")}
+{label(130, 256, "sonar signal")}
 {arrow(244, 175, 300)}
   <!-- Feature space: k nearest neighbours around a new point -->
   <rect x="340" y="94" width="260" height="170" rx="10" fill="none" stroke="{LINE}"/>

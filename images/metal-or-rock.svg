@@ -15,7 +15,7 @@
   <!-- Sound recording -->
   <rect x="30" y="118" width="200" height="114" rx="10" fill="#141C21" stroke="#2E3A40"/>
   <path d="M40 175 L40 175.0 L44 176.6 L48 180.4 L52 184.0 L56 184.7 L60 180.6 L64 172.2 L68 162.0 L72 153.7 L76 151.1 L80 156.2 L84 168.4 L88 184.3 L92 198.9 L96 207.0 L100 205.6 L104 194.7 L108 177.5 L112 159.5 L116 146.2 L120 141.9 L124 147.6 L128 161.0 L132 177.5 L136 191.7 L140 199.5 L144 199.1 L148 191.8 L152 181.0 L156 170.9 L160 164.7 L164 163.6 L168 166.7 L172 171.3 L176 174.6 L180 174.9 L184 172.3 L188 168.6 L192 166.7 L196 168.7 L200 175.1 L204 184.4 L208 193.1 L212 197.5 L216 194.9 L220 185.0" fill="none" stroke="#00E5E5" stroke-width="2" transform="translate(0 0)"/>
-  <text x="130" y="256" fill="#8C9AA3" font-size="13" text-anchor="middle">sound recording</text>
+  <text x="130" y="256" fill="#8C9AA3" font-size="13" text-anchor="middle">sonar signal</text>
 
   <line x1="244" y1="175" x2="300" y2="175" stroke="#8C9AA3" stroke-width="2" marker-end="url(#arrow)"/>
 

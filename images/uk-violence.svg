@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="'JetBrains Mono', ui-monospace, monospace">
-  <!-- Thumbnail for the Violence in the UK card: shaded tile map and bar chart (illustrative, not real data).
+  <!-- Thumbnail for the violent crime card: shaded tile map and bar chart (illustrative, not real data).
        Same style as laparoscopic-pipeline.svg: original artwork, no screenshots. -->
   <rect width="640" height="360" fill="#0B0F12"/>
   <defs>
@@ -24,6 +24,6 @@
 
 
   <!-- Headline -->
-  <text x="40" y="58" fill="#E6EDF1" font-size="20" font-weight="600">Violence in the UK, 2021</text>
+  <text x="40" y="58" fill="#E6EDF1" font-size="20" font-weight="600">Violent crime, England &amp; Wales</text>
   <text x="40" y="318" font-size="15"><tspan fill="#FF7260">GeoPandas</tspan><tspan fill="#8C9AA3"> · pandas · Matplotlib</tspan></text>
 </svg>

@@ -89,31 +89,31 @@ const PROJECTS = [
     title: 'Credit card default prediction',
     category: 'ml',
     image: 'images/credit-card.svg',
-    summary: 'Predicting whether a client is likely to default from 23 input variables, comparing random forest, decision tree and KNN models.',
+    summary: 'Predicting default for 30,000 credit-card clients with decision trees, random forests and k-NN. The best model reached 82% accuracy, against a 77.9% "always no default" baseline.',
     tech: ['Python', 'scikit-learn', 'pandas', 'Matplotlib'],
     links: [
-      { type: 'report', url: 'https://drive.google.com/file/d/1KuLpdRvhzb8dy1n9FY-usvic8OTZcAMk/view?usp=sharing' }
+      { type: 'report', url: 'reports/credit-card-default.pdf' }
     ]
   },
   {
     title: 'Deep learning classifiers',
     category: 'ml',
     image: 'images/deep-learning.svg',
-    summary: 'Neural networks for two tasks: classifying movie reviews as positive or negative, and recognising handwritten digits 0–9. Models were chosen on accuracy and loss across training and validation sets.',
+    summary: 'Neural networks for two tasks: classifying IMDB movie reviews as positive or negative (89% validation accuracy) and recognising handwritten digits 0–9. Compared seven network designs and used dropout and L2 regularisation to control overfitting.',
     tech: ['Python', 'TensorFlow', 'Keras', 'Matplotlib'],
     links: [
-      { type: 'report', label: 'Movie reviews', url: 'https://drive.google.com/file/d/1LcBrYcNxoDhyy2RpKnDmA_aCAWiowbE8/view?usp=sharing' },
+      { type: 'report', label: 'Movie reviews', url: 'reports/movie-review-sentiment.pdf' },
       { type: 'report', label: 'Digits 0–9', url: 'https://drive.google.com/file/d/1X_ytMcEazEAC1PVEXHzg89057jTlG5j1/view?usp=sharing' }
     ]
   },
   {
-    title: 'Violence in the UK, 2021',
+    title: 'Violent crime in England and Wales, 2021',
     category: 'ml',
     image: 'images/uk-violence.svg',
-    summary: 'Analysis and maps of 2021 UK violence data to draw conclusions about where and how it happens.',
+    summary: 'Exploratory analysis of ONS data on who experiences violent crime, by age, sex, sexual orientation, disability and region, with a choropleth map of regional rates.',
     tech: ['Python', 'pandas', 'Matplotlib', 'GeoPandas'],
     links: [
-      { type: 'report', url: 'https://drive.google.com/file/d/1ZeSQG1n7-rcD4qIws69SkMHEsXXhs3CI/view?usp=sharing' }
+      { type: 'report', url: 'reports/violence-england-wales-2021.pdf' }
     ]
   },
   {
@@ -121,10 +121,10 @@ const PROJECTS = [
     title: 'Metal or rock?',
     category: 'ml',
     image: 'images/metal-or-rock.svg',
-    summary: 'Classifying sound recordings with k-nearest neighbours, comparing Minkowski, Manhattan and Euclidean distance.',
+    summary: 'A nearest-neighbour classifier written from scratch that tells metal from rock in sonar data, comparing Manhattan, Euclidean and Minkowski distance. 92.8% test accuracy.',
     tech: ['Python', 'NumPy', 'pandas', 'Jupyter'],
     links: [
-      { type: 'report', url: 'https://drive.google.com/file/d/1-Ogw-QoLKH0otZZr18NL2yzNOfxLis-Z/view?usp=sharing' }
+      { type: 'report', url: 'reports/metal-or-rock-knn.pdf' }
     ]
   }
 ];
