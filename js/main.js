@@ -6,8 +6,7 @@
   3. Rotating role text in the hero
   4. Project cards + filters (data from projects.js)
   5. Scroll reveal
-  6. Contact form (Formspree, with an email-app fallback)
-  7. Copy email button, back-to-top, footer year
+  6. Copy email button, back-to-top, footer year
 
   No libraries. The 2022 version loaded jQuery 1.7 just to remove the loader.
 */
@@ -217,78 +216,7 @@ renderProjects();
 observeReveals($$('.reveal'));
 
 
-/* ============ 6. Contact form ============
-   The 2022 form used SMTPJS with a token written in the page source, where
-   anyone could read it. Formspree keeps the email side off the page. */
-const form = $('#contact-form');
-const statusEl = $('#form-status');
-const submitBtn = $('#form-submit');
-
-const validators = {
-  name: (v) => v.trim().length >= 2 || 'Please enter your name.',
-  email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || 'Please enter a valid email address.',
-  message: (v) => v.trim().length >= 10 || 'Please write at least 10 characters.'
-};
-
-function checkField(input) {
-  const result = validators[input.name](input.value);
-  const error = result === true ? '' : result;
-  input.closest('.field').classList.toggle('is-invalid', Boolean(error));
-  input.setAttribute('aria-invalid', String(Boolean(error)));
-  input.closest('.field').querySelector('.field__error').textContent = error;
-  return !error;
-}
-
-Object.keys(validators).forEach((name) => {
-  const input = form.elements[name];
-  input.addEventListener('blur', () => checkField(input));
-  input.addEventListener('input', () => {
-    if (input.getAttribute('aria-invalid') === 'true') checkField(input);
-  });
-});
-
-form.addEventListener('submit', async (e) => {
-  e.preventDefault();
-
-  const inputs = Object.keys(validators).map((n) => form.elements[n]);
-  const firstInvalid = inputs.find((input) => !checkField(input));
-  if (firstInvalid) {
-    firstInvalid.focus();
-    return;
-  }
-  if (form.elements._gotcha.value) return;   // bot
-
-  // Formspree not set up yet: open the visitor's email app instead.
-  if (form.action.includes('YOUR_FORM_ID')) {
-    const body = `${form.elements.message.value}\n\n${form.elements.name.value}\n${form.elements.email.value}`;
-    window.location.href = `mailto:renzomoises97@gmail.com?subject=${encodeURIComponent('Portfolio enquiry')}&body=${encodeURIComponent(body)}`;
-    return;
-  }
-
-  submitBtn.disabled = true;
-  statusEl.className = 'form__status';
-  statusEl.textContent = 'Sending…';
-
-  try {
-    const res = await fetch(form.action, {
-      method: 'POST',
-      body: new FormData(form),
-      headers: { Accept: 'application/json' }
-    });
-    if (!res.ok) throw new Error(res.status);
-    form.reset();
-    statusEl.classList.add('is-success');
-    statusEl.textContent = 'Thanks! Your message has been sent. I’ll reply soon.';
-  } catch (err) {
-    statusEl.classList.add('is-error');
-    statusEl.textContent = 'Sorry, something went wrong. Please email me directly instead.';
-  } finally {
-    submitBtn.disabled = false;
-  }
-});
-
-
-/* ============ 7. Small extras ============ */
+/* ============ 6. Small extras ============ */
 $$('.copy-btn').forEach((btn) => {
   btn.addEventListener('click', async () => {
     try {
