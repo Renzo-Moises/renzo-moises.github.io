@@ -1,6 +1,6 @@
 # Portfolio
 
-My personal portfolio site, written in plain HTML, CSS and JavaScript.
+My personal portfolio site, written in plain HTML, CSS and JavaScript. Live at **[renzo-moises.github.io](https://renzo-moises.github.io)**.
 
 The first version was from 2022. In 2026 I rebuilt it from scratch, keeping the parts I liked: the dark theme with aqua and coral, the "loading data" intro, and the project list.
 
@@ -25,12 +25,8 @@ reports/         project write-ups (PDF) linked from the project cards
 tools/make-thumbnails.py  regenerates the project thumbnails
 ```
 
-## Before deploying
+## Running it locally
 
-- [ ] Add the laparoscopic project's report link, code link and an image (a frame with its predicted mask) in `js/projects.js`
-- [ ] Add `Renzo-Cevallos-CV.pdf` to the root folder (the "Download CV" button links to it)
-- [ ] Create a free form on formspree.io and put its ID in place of `YOUR_FORM_ID` in `index.html`
-- [ ] Add the LinkedIn link (commented out in the hero section of `index.html`)
-- [ ] Redeploy the food app somewhere (Heroku's free tier closed in 2022) and add the live link
+No build step: open `index.html` in a browser, or serve the folder with any static server (for example `python3 -m http.server`). GitHub Pages serves the repo root as is.
 
 Renzo Moises Cevallos, 2022 / 2026
