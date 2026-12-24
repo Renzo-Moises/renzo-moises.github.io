@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="'JetBrains Mono', ui-monospace, monospace">
+  <!-- Thumbnail for the Electrical J card: website, quote and booking.
+       Same style as laparoscopic-pipeline.svg: original artwork, no screenshots. -->
+  <rect width="640" height="360" fill="#0B0F12"/>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#18222A" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#8C9AA3"/>
+    </marker>
+  </defs>
+  <rect width="640" height="360" fill="url(#grid)"/>
+
+  <!-- Browser window -->
+  <rect x="40" y="88" width="360" height="190" rx="10" fill="#141C21" stroke="#2E3A40"/>
+  <path d="M40 98a10 10 0 0 1 10-10h340a10 10 0 0 1 10 10v14H40z" fill="#1B252B"/>
+  <circle cx="56" cy="100" r="4" fill="#FF7260"/><circle cx="70" cy="100" r="4" fill="#F5B700"/><circle cx="84" cy="100" r="4" fill="#7CE36B"/>
+  <!-- Logo + nav -->
+  <rect x="56" y="124" width="22" height="22" rx="5" fill="#5BC0F8" fill-opacity="0.2" stroke="#5BC0F8"/>
+  <path d="M69 127l-7 10h5l-2 7 7-10h-5z" fill="#F5B700"/>
+  <g fill="#8C9AA3"><rect x="250" y="132" width="28" height="5" rx="2"/><rect x="288" y="132" width="28" height="5" rx="2"/><rect x="326" y="132" width="28" height="5" rx="2"/></g>
+  <!-- Hero text -->
+  <rect x="56" y="164" width="170" height="10" rx="3" fill="#E6EDF1"/>
+  <rect x="56" y="182" width="130" height="10" rx="3" fill="#5BC0F8"/>
+  <rect x="56" y="202" width="150" height="5" rx="2" fill="#8C9AA3" opacity="0.6"/>
+  <rect x="56" y="214" width="120" height="5" rx="2" fill="#8C9AA3" opacity="0.6"/>
+  <rect x="56" y="236" width="74" height="20" rx="10" fill="#F5B700"/>
+  <rect x="138" y="236" width="74" height="20" rx="10" fill="none" stroke="#5BC0F8"/>
+  <!-- Service tiles -->
+  <g fill="#1B252B" stroke="#2E3A40"><rect x="250" y="164" width="44" height="40" rx="6"/><rect x="302" y="164" width="44" height="40" rx="6"/><rect x="250" y="212" width="44" height="40" rx="6"/><rect x="302" y="212" width="44" height="40" rx="6"/></g>
+  <g fill="#5BC0F8" opacity="0.7"><circle cx="272" cy="184" r="7"/><circle cx="324" cy="184" r="7"/><circle cx="272" cy="232" r="7"/><circle cx="324" cy="232" r="7"/></g>
+
+  <!-- Quote card -->
+  <rect x="424" y="88" width="176" height="104" rx="10" fill="#141C21" stroke="#5BC0F8"/>
+  <text x="440" y="112" fill="#E6EDF1" font-size="13">quote</text>
+  <g fill="#8C9AA3" font-size="11"><text x="440" y="134">2 x sockets</text><text x="440" y="152">travel (SE1)</text></g>
+  <g fill="#8C9AA3" font-size="11" text-anchor="end"><text x="584" y="134">£90</text><text x="584" y="152">£10</text></g>
+  <line x1="440" y1="162" x2="584" y2="162" stroke="#2E3A40"/>
+  <text x="440" y="180" fill="#E6EDF1" font-size="12">inc. VAT</text>
+  <text x="584" y="180" fill="#5BC0F8" font-size="13" text-anchor="end">£120</text>
+
+  <!-- Booking calendar -->
+  <rect x="424" y="204" width="176" height="74" rx="10" fill="#141C21" stroke="#2E3A40"/>
+  <g fill="#1B252B"><rect x="438" y="216" width="16" height="12" rx="2"/><rect x="460" y="216" width="16" height="12" rx="2"/><rect x="482" y="216" width="16" height="12" rx="2"/><rect x="504" y="216" width="16" height="12" rx="2"/><rect x="526" y="216" width="16" height="12" rx="2"/><rect x="548" y="216" width="16" height="12" rx="2"/><rect x="570" y="216" width="16" height="12" rx="2"/><rect x="438" y="234" width="16" height="12" rx="2"/><rect x="460" y="234" width="16" height="12" rx="2"/><rect x="482" y="234" width="16" height="12" rx="2"/><rect x="504" y="234" width="16" height="12" rx="2"/><rect x="526" y="234" width="16" height="12" rx="2"/><rect x="548" y="234" width="16" height="12" rx="2"/><rect x="570" y="234" width="16" height="12" rx="2"/><rect x="438" y="252" width="16" height="12" rx="2"/><rect x="460" y="252" width="16" height="12" rx="2"/><rect x="482" y="252" width="16" height="12" rx="2"/><rect x="504" y="252" width="16" height="12" rx="2"/><rect x="526" y="252" width="16" height="12" rx="2"/><rect x="548" y="252" width="16" height="12" rx="2"/><rect x="570" y="252" width="16" height="12" rx="2"/></g>
+  <rect x="504" y="234" width="16" height="12" rx="2" fill="#5BC0F8"/>
+
+  <!-- Headline -->
+  <text x="40" y="58" fill="#E6EDF1" font-size="20" font-weight="600">Electrical J</text>
+  <text x="40" y="318" font-size="15"><tspan fill="#5BC0F8">8 pages</tspan><tspan fill="#8C9AA3"> · quote calculator · online booking</tspan></text>
+</svg>

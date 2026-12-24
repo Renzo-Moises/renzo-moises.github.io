@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="'JetBrains Mono', ui-monospace, monospace">
+  <!-- Thumbnail for the credit card default card: client data, models, prediction.
+       Same style as laparoscopic-pipeline.svg: original artwork, no screenshots. -->
+  <rect width="640" height="360" fill="#0B0F12"/>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#18222A" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#8C9AA3"/>
+    </marker>
+  </defs>
+  <rect width="640" height="360" fill="url(#grid)"/>
+
+  <!-- Client record: card + feature bars -->
+  <rect x="40" y="104" width="150" height="94" rx="12" fill="#141C21" stroke="#2E3A40"/>
+  <rect x="56" y="124" width="26" height="18" rx="4" fill="#F5B700" opacity="0.8"/>
+  <g fill="#8C9AA3" opacity="0.7"><rect x="56" y="160" width="28" height="6" rx="2"/><rect x="90" y="160" width="28" height="6" rx="2"/><rect x="124" y="160" width="28" height="6" rx="2"/></g>
+  <rect x="56" y="176" width="70" height="5" rx="2" fill="#8C9AA3" opacity="0.5"/>
+  <g><rect x="50" y="244" width="4" height="18" fill="#00E5E5" opacity="0.6"/><rect x="56" y="232" width="4" height="30" fill="#00E5E5" opacity="0.6"/><rect x="62" y="250" width="4" height="12" fill="#00E5E5" opacity="0.6"/><rect x="68" y="222" width="4" height="40" fill="#00E5E5" opacity="0.6"/><rect x="74" y="240" width="4" height="22" fill="#00E5E5" opacity="0.6"/><rect x="80" y="228" width="4" height="34" fill="#00E5E5" opacity="0.6"/><rect x="86" y="246" width="4" height="16" fill="#00E5E5" opacity="0.6"/><rect x="92" y="236" width="4" height="26" fill="#00E5E5" opacity="0.6"/><rect x="98" y="224" width="4" height="38" fill="#00E5E5" opacity="0.6"/><rect x="104" y="252" width="4" height="10" fill="#00E5E5" opacity="0.6"/><rect x="110" y="234" width="4" height="28" fill="#00E5E5" opacity="0.6"/><rect x="116" y="242" width="4" height="20" fill="#00E5E5" opacity="0.6"/><rect x="122" y="226" width="4" height="36" fill="#00E5E5" opacity="0.6"/><rect x="128" y="248" width="4" height="14" fill="#00E5E5" opacity="0.6"/><rect x="134" y="238" width="4" height="24" fill="#00E5E5" opacity="0.6"/><rect x="140" y="230" width="4" height="32" fill="#00E5E5" opacity="0.6"/><rect x="146" y="244" width="4" height="18" fill="#00E5E5" opacity="0.6"/><rect x="152" y="220" width="4" height="42" fill="#00E5E5" opacity="0.6"/><rect x="158" y="240" width="4" height="22" fill="#00E5E5" opacity="0.6"/><rect x="164" y="250" width="4" height="12" fill="#00E5E5" opacity="0.6"/><rect x="170" y="232" width="4" height="30" fill="#00E5E5" opacity="0.6"/><rect x="176" y="236" width="4" height="26" fill="#00E5E5" opacity="0.6"/><rect x="182" y="246" width="4" height="16" fill="#00E5E5" opacity="0.6"/></g>
+  <text x="115" y="280" fill="#8C9AA3" font-size="13" text-anchor="middle">23 inputs</text>
+
+  <line x1="204" y1="175" x2="246" y2="175" stroke="#8C9AA3" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Decision tree -->
+  <g stroke="#8C9AA3" stroke-width="1.5">
+    <line x1="320" y1="112" x2="282" y2="172"/><line x1="320" y1="112" x2="358" y2="172"/>
+    <line x1="282" y1="172" x2="262" y2="232"/><line x1="282" y1="172" x2="302" y2="232"/>
+    <line x1="358" y1="172" x2="338" y2="232"/><line x1="358" y1="172" x2="378" y2="232"/>
+  </g>
+  <g fill="#141C21" stroke="#00E5E5"><circle cx="320" cy="112" r="12"/><circle cx="282" cy="172" r="10"/><circle cx="358" cy="172" r="10"/></g>
+  <g stroke="#2E3A40"><circle cx="262" cy="232" r="9" fill="#00E5E5" fill-opacity="0.4"/><circle cx="302" cy="232" r="9" fill="#FF7260" fill-opacity="0.5"/><circle cx="338" cy="232" r="9" fill="#00E5E5" fill-opacity="0.4"/><circle cx="378" cy="232" r="9" fill="#FF7260" fill-opacity="0.5"/></g>
+  <text x="320" y="268" fill="#8C9AA3" font-size="13" text-anchor="middle">RF · tree · KNN</text>
+
+  <line x1="404" y1="175" x2="446" y2="175" stroke="#8C9AA3" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Prediction -->
+  <rect x="456" y="118" width="144" height="44" rx="10" fill="#141C21" stroke="#00E5E5"/>
+  <text x="528" y="145" fill="#00E5E5" font-size="14" text-anchor="middle">pays on time</text>
+  <rect x="456" y="178" width="144" height="44" rx="10" fill="#141C21" stroke="#FF7260"/>
+  <text x="528" y="205" fill="#FF7260" font-size="14" text-anchor="middle">defaults</text>
+  <text x="528" y="248" fill="#8C9AA3" font-size="13" text-anchor="middle">prediction</text>
+
+
+  <!-- Headline -->
+  <text x="40" y="58" fill="#E6EDF1" font-size="20" font-weight="600">Credit card default prediction</text>
+  <text x="40" y="318" font-size="15"><tspan fill="#00E5E5">scikit-learn</tspan><tspan fill="#8C9AA3"> · random forest, decision tree, KNN</tspan></text>
+</svg>

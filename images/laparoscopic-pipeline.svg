@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="'JetBrains Mono', ui-monospace, monospace">
+  <!-- Thumbnail for the MSc project card: a simplified diagram of the
+       pipeline. Original artwork, so no dataset images are published. -->
+  <rect width="640" height="360" fill="#0B0F12"/>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#18222A" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#8C9AA3"/>
+    </marker>
+  </defs>
+  <rect width="640" height="360" fill="url(#grid)"/>
+
+  <!-- Input frame -->
+  <rect x="40" y="110" width="130" height="130" rx="10" fill="#141C21" stroke="#2E3A40"/>
+  <circle cx="105" cy="175" r="52" fill="#3A1F1F"/>
+  <path d="M60 220 L120 150 L128 158 L70 228 Z" fill="#B8C2C8"/>
+  <text x="105" y="268" fill="#8C9AA3" font-size="13" text-anchor="middle">frame</text>
+
+  <line x1="180" y1="175" x2="222" y2="175" stroke="#8C9AA3" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- U-Net shape -->
+  <g fill="#00E5E5" fill-opacity="0.18" stroke="#00E5E5">
+    <rect x="232" y="105" width="16" height="140" rx="3"/>
+    <rect x="256" y="125" width="16" height="100" rx="3"/>
+    <rect x="280" y="145" width="16" height="60" rx="3"/>
+    <rect x="304" y="160" width="16" height="30" rx="3"/>
+    <rect x="328" y="145" width="16" height="60" rx="3"/>
+    <rect x="352" y="125" width="16" height="100" rx="3"/>
+    <rect x="376" y="105" width="16" height="140" rx="3"/>
+  </g>
+  <g stroke="#FF7260" stroke-dasharray="4 4" fill="none">
+    <path d="M248 98 H376"/>
+    <path d="M272 118 H352"/>
+    <path d="M296 138 H328"/>
+  </g>
+  <text x="312" y="268" fill="#8C9AA3" font-size="13" text-anchor="middle">U-Net</text>
+
+  <line x1="402" y1="175" x2="444" y2="175" stroke="#8C9AA3" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Output mask -->
+  <rect x="454" y="110" width="130" height="130" rx="10" fill="#000" stroke="#2E3A40"/>
+  <path d="M474 220 L534 150 L542 158 L484 228 Z" fill="#E6EDF1"/>
+  <text x="519" y="268" fill="#8C9AA3" font-size="13" text-anchor="middle">mask</text>
+
+  <!-- Headline -->
+  <text x="40" y="58" fill="#E6EDF1" font-size="20" font-weight="600">Surgical instrument segmentation</text>
+  <text x="40" y="318" font-size="15"><tspan fill="#00E5E5">0.6995 mean IoU</tspan><tspan fill="#8C9AA3"> · 5-fold 0.7010 ± 0.0026</tspan></text>
+</svg>

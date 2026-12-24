@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="'JetBrains Mono', ui-monospace, monospace">
+  <!-- Thumbnail for the Metal or rock card: recording to KNN classification.
+       Same style as laparoscopic-pipeline.svg: original artwork, no screenshots. -->
+  <rect width="640" height="360" fill="#0B0F12"/>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#18222A" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#8C9AA3"/>
+    </marker>
+  </defs>
+  <rect width="640" height="360" fill="url(#grid)"/>
+
+  <!-- Sound recording -->
+  <rect x="30" y="118" width="200" height="114" rx="10" fill="#141C21" stroke="#2E3A40"/>
+  <path d="M40 175 L40 175.0 L44 176.6 L48 180.4 L52 184.0 L56 184.7 L60 180.6 L64 172.2 L68 162.0 L72 153.7 L76 151.1 L80 156.2 L84 168.4 L88 184.3 L92 198.9 L96 207.0 L100 205.6 L104 194.7 L108 177.5 L112 159.5 L116 146.2 L120 141.9 L124 147.6 L128 161.0 L132 177.5 L136 191.7 L140 199.5 L144 199.1 L148 191.8 L152 181.0 L156 170.9 L160 164.7 L164 163.6 L168 166.7 L172 171.3 L176 174.6 L180 174.9 L184 172.3 L188 168.6 L192 166.7 L196 168.7 L200 175.1 L204 184.4 L208 193.1 L212 197.5 L216 194.9 L220 185.0" fill="none" stroke="#00E5E5" stroke-width="2" transform="translate(0 0)"/>
+  <text x="130" y="256" fill="#8C9AA3" font-size="13" text-anchor="middle">sonar signal</text>
+
+  <line x1="244" y1="175" x2="300" y2="175" stroke="#8C9AA3" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Feature space: k nearest neighbours around a new point -->
+  <rect x="340" y="94" width="260" height="170" rx="10" fill="none" stroke="#2E3A40"/>
+  <circle cx="421" cy="163" r="5" fill="#00E5E5" fill-opacity="0.7"/><circle cx="422" cy="142" r="5" fill="#00E5E5" fill-opacity="0.7"/><circle cx="398" cy="144" r="5" fill="#00E5E5" fill-opacity="0.7"/><circle cx="468" cy="161" r="5" fill="#00E5E5" fill-opacity="0.7"/><circle cx="465" cy="156" r="5" fill="#00E5E5" fill-opacity="0.7"/><circle cx="443" cy="155" r="5" fill="#00E5E5" fill-opacity="0.7"/><circle cx="373" cy="172" r="5" fill="#00E5E5" fill-opacity="0.7"/><circle cx="447" cy="163" r="5" fill="#00E5E5" fill-opacity="0.7"/><circle cx="372" cy="105" r="5" fill="#00E5E5" fill-opacity="0.7"/><circle cx="400" cy="138" r="5" fill="#00E5E5" fill-opacity="0.7"/><circle cx="440" cy="149" r="5" fill="#00E5E5" fill-opacity="0.7"/><circle cx="448" cy="133" r="5" fill="#00E5E5" fill-opacity="0.7"/><circle cx="440" cy="160" r="5" fill="#00E5E5" fill-opacity="0.7"/><circle cx="408" cy="195" r="5" fill="#00E5E5" fill-opacity="0.7"/><rect x="542" y="244" width="9" height="9" fill="#FF7260" fill-opacity="0.7"/><rect x="507" y="198" width="9" height="9" fill="#FF7260" fill-opacity="0.7"/><rect x="515" y="213" width="9" height="9" fill="#FF7260" fill-opacity="0.7"/><rect x="544" y="221" width="9" height="9" fill="#FF7260" fill-opacity="0.7"/><rect x="512" y="193" width="9" height="9" fill="#FF7260" fill-opacity="0.7"/><rect x="510" y="245" width="9" height="9" fill="#FF7260" fill-opacity="0.7"/><rect x="501" y="221" width="9" height="9" fill="#FF7260" fill-opacity="0.7"/><rect x="538" y="180" width="9" height="9" fill="#FF7260" fill-opacity="0.7"/><rect x="527" y="247" width="9" height="9" fill="#FF7260" fill-opacity="0.7"/><rect x="465" y="208" width="9" height="9" fill="#FF7260" fill-opacity="0.7"/><rect x="522" y="196" width="9" height="9" fill="#FF7260" fill-opacity="0.7"/><rect x="540" y="214" width="9" height="9" fill="#FF7260" fill-opacity="0.7"/><rect x="482" y="235" width="9" height="9" fill="#FF7260" fill-opacity="0.7"/><rect x="546" y="238" width="9" height="9" fill="#FF7260" fill-opacity="0.7"/>
+  <circle cx="478" cy="186" r="46" fill="none" stroke="#E6EDF1" stroke-dasharray="4 4" opacity="0.6"/>
+  <circle cx="478" cy="186" r="7" fill="#F5B700"/>
+  <g font-size="12"><text x="360" y="118" fill="#00E5E5">● metal</text><text x="520" y="118" fill="#FF7260">■ rock</text></g>
+  <text x="470" y="284" fill="#8C9AA3" font-size="13" text-anchor="middle">k nearest neighbours</text>
+
+
+  <!-- Headline -->
+  <text x="40" y="58" fill="#E6EDF1" font-size="20" font-weight="600">Metal or rock?</text>
+  <text x="40" y="318" font-size="15"><tspan fill="#00E5E5">KNN</tspan><tspan fill="#8C9AA3"> · Minkowski, Manhattan, Euclidean</tspan></text>
+</svg>

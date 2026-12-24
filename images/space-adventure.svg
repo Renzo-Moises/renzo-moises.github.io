@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="'JetBrains Mono', ui-monospace, monospace">
+  <!-- Thumbnail for the Space Adventure card: platform levels in space.
+       Same style as laparoscopic-pipeline.svg: original artwork, no screenshots. -->
+  <rect width="640" height="360" fill="#0B0F12"/>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#18222A" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#8C9AA3"/>
+    </marker>
+  </defs>
+  <rect width="640" height="360" fill="url(#grid)"/>
+
+  <!-- Stars -->
+  <circle cx="261" cy="157" r="1" fill="#E6EDF1" opacity="0.8"/><circle cx="425" cy="202" r="1" fill="#E6EDF1" opacity="0.3"/><circle cx="88" cy="85" r="2" fill="#E6EDF1" opacity="0.8"/><circle cx="316" cy="284" r="1" fill="#E6EDF1" opacity="0.3"/><circle cx="552" cy="217" r="1.5" fill="#E6EDF1" opacity="0.5"/><circle cx="196" cy="107" r="1.5" fill="#E6EDF1" opacity="0.3"/><circle cx="46" cy="244" r="1.5" fill="#E6EDF1" opacity="0.5"/><circle cx="218" cy="122" r="1.5" fill="#E6EDF1" opacity="0.5"/><circle cx="401" cy="102" r="1.5" fill="#E6EDF1" opacity="0.8"/><circle cx="417" cy="209" r="1" fill="#E6EDF1" opacity="0.3"/><circle cx="273" cy="201" r="1.5" fill="#E6EDF1" opacity="0.3"/><circle cx="580" cy="156" r="1" fill="#E6EDF1" opacity="0.5"/><circle cx="606" cy="260" r="1.5" fill="#E6EDF1" opacity="0.8"/><circle cx="219" cy="185" r="2" fill="#E6EDF1" opacity="0.8"/><circle cx="315" cy="190" r="2" fill="#E6EDF1" opacity="0.3"/><circle cx="258" cy="158" r="1.5" fill="#E6EDF1" opacity="0.3"/><circle cx="103" cy="91" r="2" fill="#E6EDF1" opacity="0.8"/><circle cx="307" cy="212" r="2" fill="#E6EDF1" opacity="0.8"/><circle cx="371" cy="117" r="1" fill="#E6EDF1" opacity="0.3"/><circle cx="442" cy="131" r="2" fill="#E6EDF1" opacity="0.5"/><circle cx="208" cy="171" r="2" fill="#E6EDF1" opacity="0.8"/><circle cx="348" cy="242" r="1" fill="#E6EDF1" opacity="0.5"/><circle cx="123" cy="95" r="1" fill="#E6EDF1" opacity="0.5"/><circle cx="616" cy="237" r="1" fill="#E6EDF1" opacity="0.3"/><circle cx="359" cy="125" r="1.5" fill="#E6EDF1" opacity="0.5"/><circle cx="46" cy="90" r="1.5" fill="#E6EDF1" opacity="0.8"/><circle cx="104" cy="153" r="1.5" fill="#E6EDF1" opacity="0.3"/><circle cx="350" cy="153" r="1.5" fill="#E6EDF1" opacity="0.3"/><circle cx="440" cy="238" r="1" fill="#E6EDF1" opacity="0.5"/><circle cx="216" cy="193" r="1.5" fill="#E6EDF1" opacity="0.3"/><circle cx="276" cy="177" r="1" fill="#E6EDF1" opacity="0.5"/><circle cx="606" cy="82" r="1.5" fill="#E6EDF1" opacity="0.3"/><circle cx="485" cy="123" r="1.5" fill="#E6EDF1" opacity="0.5"/><circle cx="317" cy="226" r="1" fill="#E6EDF1" opacity="0.5"/><circle cx="232" cy="188" r="1" fill="#E6EDF1" opacity="0.3"/><circle cx="80" cy="95" r="1" fill="#E6EDF1" opacity="0.8"/><circle cx="192" cy="232" r="1" fill="#E6EDF1" opacity="0.8"/><circle cx="61" cy="219" r="2" fill="#E6EDF1" opacity="0.8"/><circle cx="275" cy="162" r="1" fill="#E6EDF1" opacity="0.3"/><circle cx="561" cy="154" r="2" fill="#E6EDF1" opacity="0.8"/><circle cx="225" cy="202" r="1" fill="#E6EDF1" opacity="0.3"/><circle cx="469" cy="185" r="2" fill="#E6EDF1" opacity="0.3"/><circle cx="244" cy="187" r="2" fill="#E6EDF1" opacity="0.3"/><circle cx="458" cy="135" r="2" fill="#E6EDF1" opacity="0.3"/><circle cx="52" cy="89" r="1.5" fill="#E6EDF1" opacity="0.5"/>
+  <!-- Planet -->
+  <circle cx="540" cy="120" r="34" fill="#FF5FC8" fill-opacity="0.2" stroke="#FF5FC8"/>
+  <ellipse cx="540" cy="120" rx="54" ry="10" fill="none" stroke="#FF5FC8" opacity="0.6"/>
+  <!-- Platforms (levels) -->
+  <g fill="#1B252B" stroke="#00E5E5">
+    <rect x="50" y="250" width="130" height="16" rx="4"/>
+    <rect x="220" y="208" width="110" height="16" rx="4"/>
+    <rect x="370" y="168" width="100" height="16" rx="4"/>
+    <rect x="500" y="238" width="100" height="16" rx="4"/>
+  </g>
+  <!-- Jump path -->
+  <path d="M130 238 Q 200 150 260 204" fill="none" stroke="#8C9AA3" stroke-dasharray="4 5"/>
+  <path d="M290 196 Q 360 110 410 164" fill="none" stroke="#8C9AA3" stroke-dasharray="4 5" marker-end="url(#arrow)"/>
+  <!-- Player -->
+  <rect x="112" y="220" width="22" height="30" rx="6" fill="#FF5FC8"/>
+  <rect x="117" y="226" width="12" height="8" rx="3" fill="#0B0F12"/>
+  <!-- Collectibles -->
+  <g fill="#F5B700"><path d="M275 180l4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z"/><path d="M420 140l4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z"/></g>
+  <!-- Exit portal -->
+  <ellipse cx="560" cy="216" rx="14" ry="22" fill="none" stroke="#00E5E5" stroke-width="3"/>
+  <g fill="#8C9AA3" font-size="12"><text x="115" y="284" text-anchor="middle">level 1</text><text x="420" y="202" text-anchor="middle">level 2</text><text x="550" y="272" text-anchor="middle">exit</text></g>
+
+  <!-- Headline -->
+  <text x="40" y="58" fill="#E6EDF1" font-size="20" font-weight="600">Space Adventure</text>
+  <text x="40" y="318" font-size="15"><tspan fill="#FF5FC8">C# · Unity</tspan><tspan fill="#8C9AA3"> · platform game, multiple levels</tspan></text>
+</svg>

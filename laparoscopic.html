@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Surgical Instrument Segmentation | Renzo Moises Cevallos</title>
+  <meta name="description" content="MSc project at King's College London: a PyTorch U-Net that segments surgical instruments in laparoscopic video, with dataset auditing, controlled experiments and five-fold validation.">
+  <meta name="author" content="Renzo Moises Cevallos">
+  <meta name="theme-color" content="#0B0F12">
+  <meta property="og:title" content="Surgical instrument segmentation in laparoscopic video">
+  <meta property="og:image" content="images/laparoscopic-pipeline.svg">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0F12'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-size='34' fill='%2300E5E5'>R</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <!-- Same stylesheet as the homepage; case-study styles are at the end of it. -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="case">
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Simplified header: no intro loader or JavaScript on this page. -->
+  <header class="header is-scrolled">
+    <nav class="nav container" aria-label="Main">
+      <a href="index.html" class="logo"><span class="logo__bracket">&lt;</span>Renzo M<span class="logo__bracket">/&gt;</span></a>
+      <a href="index.html#projects" class="case__back"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All projects</a>
+    </nav>
+  </header>
+
+  <main id="main" class="container case__main">
+
+    <!-- ============ Title ============ -->
+    <header class="case__intro">
+      <p class="card__category">MSc project · King's College London · 2026</p>
+      <h1>Semantic segmentation of surgical instruments in laparoscopic video</h1>
+      <p class="case__lead">
+        A PyTorch U-Net that marks, pixel by pixel, where surgical instruments are in
+        keyhole-surgery video. That's the first step towards tool tracking, workflow
+        analysis and augmented-reality guidance in the operating theatre.
+      </p>
+      <ul class="card__tech case__tech">
+        <li>Python</li><li>PyTorch</li><li>U-Net</li><li>Google Colab</li><li>CVAT</li><li>FARTrack</li>
+      </ul>
+      <div class="case__links">
+        <a href="reports/laparoscopic-segmentation-study.pdf" class="btn btn--primary" target="_blank" rel="noopener"><i class="fa-regular fa-file-lines" aria-hidden="true"></i> Read the dissertation (PDF)</a>
+        <!-- <a href="https://github.com/Renzo-Moises/..." class="btn btn--outline"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a> -->
+      </div>
+    </header>
+
+    <!-- ============ Key numbers ============ -->
+    <section class="case__stats" aria-label="Key results">
+      <div><strong>0.6995</strong><span>mean IoU on tool-present test frames</span></div>
+      <div><strong>0.7010 ± 0.0026</strong><span>mean IoU across five-fold cross-validation</span></div>
+      <div><strong>12 → 3</strong><span>missed tools, baseline vs final model</span></div>
+      <div><strong>4,998</strong><span>frames in the audited, curated dataset</span></div>
+    </section>
+
+    <!-- ============ Problem ============ -->
+    <section class="case__section">
+      <h2>The problem</h2>
+      <p>
+        Laparoscopic video is hard to read automatically. Instruments are thin and reflective,
+        and often partly hidden by tissue, blood, smoke or motion blur. Some frames have no
+        instrument at all, and a useful model must return an empty mask for those rather than
+        invent a tool.
+      </p>
+      <p>
+        Many setups only train on frames that contain a tool. I kept the no-tool frames in, so
+        the model had to learn both jobs: segment instruments when they're there, and stay
+        quiet when they're not.
+      </p>
+    </section>
+
+    <!-- ============ What I did ============ -->
+    <section class="case__section">
+      <h2>What I did</h2>
+
+      <!-- Pipeline overview, built from plain HTML so it scales with the page. -->
+      <ol class="pipeline" aria-label="Project pipeline">
+        <li><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><strong>Audit the data</strong><span>317 frames checked, 44 labels fixed</span></li>
+        <li><i class="fa-solid fa-layer-group" aria-hidden="true"></i><strong>Train a baseline</strong><span>U-Net at 256×256</span></li>
+        <li><i class="fa-solid fa-flask" aria-hidden="true"></i><strong>Controlled experiments</strong><span>resolution, then augmentation</span></li>
+        <li><i class="fa-solid fa-chart-column" aria-hidden="true"></i><strong>Evaluate properly</strong><span>failure types, tool size, conditions, 5 folds</span></li>
+        <li><i class="fa-solid fa-route" aria-hidden="true"></i><strong>Explore tracking</strong><span>masks → boxes → FARTrack</span></li>
+      </ol>
+
+      <h3>1. Cleaning the dataset</h3>
+      <p>
+        Our group of five annotated 5,000 frames from the LEMON dataset in CVAT. Frames with no
+        mask could mean "no tool" or "someone missed the tool", and the second case teaches the
+        model to treat instruments as background. I audited all 317 of these frames and found
+        44 that actually contained a tool. I re-annotated them and removed two invalid frames,
+        leaving 4,998 usable frames (4,726 with tools, 272 without) in fixed train, validation
+        and test splits.
+      </p>
+
+      <h3>2. Controlled experiments</h3>
+      <p>
+        I changed one thing at a time and kept everything else fixed: architecture, BCE loss,
+        Adam (learning rate 1e-4), batch size 8, early stopping and the 0.5 threshold. That way
+        any change in the results came from the experiment itself.
+      </p>
+      <ul class="case__list">
+        <li><strong>Baseline:</strong> U-Net at 256×256.</li>
+        <li><strong>Resolution:</strong> the same model at 384×384, to keep more detail on thin instruments.</li>
+        <li>
+          <strong>Augmentation:</strong> 384×384 plus mild flips, rotations, brightness, contrast, gamma and blur.
+          I picked these after finding the model was weakest on dark and motion-blurred frames, and kept them
+          restrained so the images still looked like real surgery.
+        </li>
+      </ul>
+
+      <h3>3. Evaluating beyond one number</h3>
+      <p>
+        Mean IoU on its own hides a lot. I also measured empty-frame accuracy, sorted every failure
+        into a type (partial mask, missed tool, wrong location), and broke results down by tool size
+        and by visual condition (blur, blood, smoke, exposure). Finally I reran the best setup on
+        five different data splits to check the result wasn't just a lucky split.
+      </p>
+    </section>
+
+    <!-- ============ Results ============ -->
+    <section class="case__section">
+      <h2>Results</h2>
+
+      <div class="table-scroll">
+        <table class="case__table">
+          <caption>Test set: 1,000 frames (945 with tools, 55 without), threshold 0.5</caption>
+          <thead>
+            <tr><th scope="col">Metric</th><th scope="col">Baseline 256</th><th scope="col">Resolution 384</th><th scope="col">Augmented 384</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Tool-present mean IoU</th><td>0.6526</td><td>0.6634</td><td class="best">0.6995</td></tr>
+            <tr><th scope="row">Tool-present median IoU</th><td>0.7273</td><td>0.7326</td><td class="best">0.7696</td></tr>
+            <tr><th scope="row">Frames with IoU ≥ 0.5</th><td>737</td><td>766</td><td class="best">791</td></tr>
+            <tr><th scope="row">Missed tools</th><td>12</td><td>7</td><td class="best">3</td></tr>
+            <tr><th scope="row">Wrong-location predictions</th><td>9</td><td>6</td><td class="best">2</td></tr>
+            <tr><th scope="row">Empty-frame accuracy</th><td class="best">0.5818</td><td>0.4364</td><td>0.4909</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        The augmented model was the clear winner on frames with tools: +0.047 mean IoU over the
+        baseline, and far fewer severe failures. Across five-fold cross-validation it scored
+        0.7010 ± 0.0026, almost identical to the original split, so the result is stable.
+      </p>
+
+      <div class="notice-box">
+        <i class="fa-solid fa-scale-balanced" aria-hidden="true"></i>
+        <div>
+          <strong>The trade-off I found</strong>
+          <p>
+            Better tool segmentation did not mean fewer false alarms. The baseline was still the best
+            at returning an empty mask when no tool was visible, and higher resolution made false
+            positives worse. So I reported both sides instead of only the headline IoU: a real system
+            would need a separate fix for empty frames, such as a tool-presence classifier.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Tracking ============ -->
+    <section class="case__section">
+      <h2>Extension: from masks to tracking</h2>
+      <p>
+        As a proof of concept, I turned ground-truth masks into bounding boxes (largest connected
+        component) and used them to start the pre-trained FARTrack tracker on short frame sequences
+        rebuilt from video IDs and timestamps. It tracked the instrument with a mean box IoU of
+        0.82–0.95 on three of the four sequences. The fourth failed when two instruments were in
+        view, which shows why instance-level labels would be needed for real tracking.
+      </p>
+    </section>
+
+    <!-- ============ Data note ============ -->
+    <section class="case__section case__note">
+      <p>
+        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+        The surgical frames come from the access-controlled LEMON dataset (CC BY-NC 4.0), so this page
+        uses a diagram instead of dataset images, and the published dissertation shows the masks with the
+        surgical frames omitted. This was an MSc research prototype, not a clinical tool.
+      </p>
+    </section>
+
+    <p class="case__footer-link">
+      <a href="index.html#projects" class="btn btn--outline"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to all projects</a>
+    </p>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>Designed &amp; built by Renzo Moises Cevallos</p>
+      <ul class="socials socials--small">
+        <li><a href="https://github.com/Renzo-Moises" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a></li>
+        <li><a href="mailto:renzomoises97@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a></li>
+      </ul>
+    </div>
+  </footer>
+
+</body>
+</html>
